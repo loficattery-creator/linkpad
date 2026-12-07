@@ -19,8 +19,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
 
-        // Keep only English + system language strings to shrink APK
-        resourceConfigurations += listOf("en")
+        // Keep English and Taiwan Traditional Chinese resources.
+        resourceConfigurations += listOf("en", "zh-rTW")
 
         // Strip native libs we don't use; we have no JNI
         ndk { abiFilters.clear() }
@@ -57,7 +57,6 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
-        // Disable unused build features → smaller R class + faster build
         aidl = false
         renderScript = false
         shaders = false
@@ -85,10 +84,10 @@ android {
 
     splits {
         abi {
-            isEnable = false  // no native libs
+            isEnable = false
         }
         density {
-            isEnable = false  // bundles handle density splits cleaner
+            isEnable = false
         }
     }
 
@@ -99,7 +98,6 @@ android {
     }
 
     dependenciesInfo {
-        // Strip Play-Integrity dep info block; smaller APK
         includeInApk = false
         includeInBundle = false
     }
@@ -133,7 +131,6 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.espresso.core)
-    androidTestImplementation(platform(libs.compose.bom))
 }
 
 kapt {
