@@ -88,11 +88,11 @@ fun TvRemoteScreen(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            TvSystemButton(Icons.Outlined.PowerSettingsNew, "Power",  Color(0xFFFF4757))  { viewModel.power() }
-            TvSystemButton(Icons.Outlined.Input,             "Input",  GlowCyan)          { viewModel.inputSource() }
-            TvSystemButton(Icons.AutoMirrored.Outlined.ArrowBack, "Back",  GlowPink)      { viewModel.back() }
-            TvSystemButton(Icons.Outlined.Home,              "Home",   GlowPrimary)       { viewModel.home() }
-            TvSystemButton(Icons.Outlined.Menu,              "Menu",   MaterialTheme.colorScheme.onSurfaceVariant) { viewModel.menu() }
+            TvSystemButton(Icons.Outlined.PowerSettingsNew, "電源",  Color(0xFFFF4757))  { viewModel.power() }
+            TvSystemButton(Icons.Outlined.Input,             "訊號源",  GlowCyan)          { viewModel.inputSource() }
+            TvSystemButton(Icons.AutoMirrored.Outlined.ArrowBack, "返回",  GlowPink)      { viewModel.back() }
+            TvSystemButton(Icons.Outlined.Home,              "首頁",   GlowPrimary)       { viewModel.home() }
+            TvSystemButton(Icons.Outlined.Menu,              "選單",   MaterialTheme.colorScheme.onSurfaceVariant) { viewModel.menu() }
         }
 
         // ── D-Pad ring ──
@@ -103,12 +103,12 @@ fun TvRemoteScreen(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            TvActionButton(Icons.Outlined.VolumeDown, "Vol –", Modifier.weight(1f)) { viewModel.volumeDown() }
-            TvActionButton(Icons.Outlined.VolumeOff,  "Mute",  Modifier.weight(1f)) { viewModel.mute() }
-            TvActionButton(Icons.Outlined.VolumeUp,   "Vol +", Modifier.weight(1f)) { viewModel.volumeUp() }
+            TvActionButton(Icons.Outlined.VolumeDown, "音量－", Modifier.weight(1f)) { viewModel.volumeDown() }
+            TvActionButton(Icons.Outlined.VolumeOff,  "靜音",  Modifier.weight(1f)) { viewModel.mute() }
+            TvActionButton(Icons.Outlined.VolumeUp,   "音量＋", Modifier.weight(1f)) { viewModel.volumeUp() }
             Spacer(Modifier.width(1.dp))
-            TvActionButton(Icons.Outlined.ArrowUpward,   "CH+", Modifier.weight(1f)) { viewModel.channelUp() }
-            TvActionButton(Icons.Outlined.ArrowDownward, "CH–", Modifier.weight(1f)) { viewModel.channelDown() }
+            TvActionButton(Icons.Outlined.ArrowUpward,   "頻道＋", Modifier.weight(1f)) { viewModel.channelUp() }
+            TvActionButton(Icons.Outlined.ArrowDownward, "頻道－", Modifier.weight(1f)) { viewModel.channelDown() }
         }
 
         // ── Playback row ──
@@ -117,12 +117,12 @@ fun TvRemoteScreen(
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            TvActionButton(Icons.Outlined.ChevronLeft, "Prev", Modifier.size(56.dp)) { viewModel.prevTrack() }
+            TvActionButton(Icons.Outlined.ChevronLeft, "上一個", Modifier.size(56.dp)) { viewModel.prevTrack() }
             TvPlayPause(isPlaying) {
                 isPlaying = !isPlaying
                 viewModel.playPause()
             }
-            TvActionButton(Icons.Outlined.ChevronRight, "Next", Modifier.size(56.dp)) { viewModel.nextTrack() }
+            TvActionButton(Icons.Outlined.ChevronRight, "下一個", Modifier.size(56.dp)) { viewModel.nextTrack() }
         }
 
         // ── Colour buttons ──
@@ -131,10 +131,10 @@ fun TvRemoteScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             listOf(
-                "Red"    to Color(0xFFFF4757),
-                "Green"  to Color(0xFF00E5A0),
-                "Yellow" to Color(0xFFFFD93D),
-                "Blue"   to Color(0xFF06B6D4)
+                "紅色"    to Color(0xFFFF4757),
+                "綠色"  to Color(0xFF00E5A0),
+                "黃色" to Color(0xFFFFD93D),
+                "藍色"   to Color(0xFF06B6D4)
             ).forEachIndexed { idx, (label, color) ->
                 val action: () -> Unit = when (idx) {
                     0 -> { { viewModel.colorRed() } }
@@ -180,22 +180,22 @@ private fun DPadRing(viewModel: TvRemoteViewModel) {
 
         // UI-33 — Hold-to-repeat D-Pad arrows
         DPadArrow(
-            icon = Icons.Outlined.ArrowUpward, label = "Up",
+            icon = Icons.Outlined.ArrowUpward, label = "上",
             modifier = Modifier.align(Alignment.TopCenter).padding(top = 12.dp)
         ) { haptic.performHapticFeedback(HapticFeedbackType.LongPress); viewModel.dpadUp() }
 
         DPadArrow(
-            icon = Icons.Outlined.ArrowDownward, label = "Down",
+            icon = Icons.Outlined.ArrowDownward, label = "下",
             modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 12.dp)
         ) { haptic.performHapticFeedback(HapticFeedbackType.LongPress); viewModel.dpadDown() }
 
         DPadArrow(
-            icon = Icons.Outlined.ChevronLeft, label = "Left",
+            icon = Icons.Outlined.ChevronLeft, label = "左",
             modifier = Modifier.align(Alignment.CenterStart).padding(start = 12.dp)
         ) { haptic.performHapticFeedback(HapticFeedbackType.LongPress); viewModel.dpadLeft() }
 
         DPadArrow(
-            icon = Icons.Outlined.ChevronRight, label = "Right",
+            icon = Icons.Outlined.ChevronRight, label = "右",
             modifier = Modifier.align(Alignment.CenterEnd).padding(end = 12.dp)
         ) { haptic.performHapticFeedback(HapticFeedbackType.LongPress); viewModel.dpadRight() }
 
@@ -234,7 +234,7 @@ private fun DPadRing(viewModel: TvRemoteViewModel) {
             contentAlignment = Alignment.Center
         ) {
             Text(
-                "OK",
+                "確認",
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp
                 ),
@@ -337,7 +337,7 @@ private fun TvPlayPause(isPlaying: Boolean, onClick: () -> Unit) {
     ) {
         Icon(
             imageVector = if (isPlaying) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
-            contentDescription = "Play/Pause",
+            contentDescription = "播放／暫停",
             tint = GlowCyan,
             modifier = Modifier.size(32.dp)
         )
