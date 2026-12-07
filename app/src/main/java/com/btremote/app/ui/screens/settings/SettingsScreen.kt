@@ -78,12 +78,12 @@ private const val GITHUB_URL = "https://github.com/Devdas-gupta/linkpad"
 private const val DEVELOPER_NAME = "Devdas Kumar"
 
 private val tabs = listOf(
-    "Controls" to Icons.Outlined.Tune,
-    "Mouse" to Icons.Outlined.Mouse,
-    "Keyboard" to Icons.Outlined.Keyboard,
-    "Profiles" to Icons.Outlined.Devices,
-    "Display" to Icons.Outlined.Brightness6,
-    "About" to Icons.Outlined.Info
+    "控制項" to Icons.Outlined.Tune,
+    "滑鼠" to Icons.Outlined.Mouse,
+    "鍵盤" to Icons.Outlined.Keyboard,
+    "裝置設定檔" to Icons.Outlined.Devices,
+    "顯示" to Icons.Outlined.Brightness6,
+    "關於" to Icons.Outlined.Info
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -151,21 +151,21 @@ fun SettingsScreen(
 
 @Composable
 private fun ControlsTab(p: AppPreferences, vm: SettingsViewModel) {
-    SectionLabel("VISIBLE CONTROLS")
-    SettingRow(icon = Icons.Outlined.Tune, title = "Show media controls",
+    SectionLabel("顯示控制項")
+    SettingRow(icon = Icons.Outlined.Tune, title = "顯示媒體控制項",
         trailing = { Toggle(p.showMediaButtons, vm::setShowMediaButtons) })
     DividerThin()
-    SettingRow(icon = Icons.Outlined.Tune, title = "Show Windows shortcuts",
+    SettingRow(icon = Icons.Outlined.Tune, title = "顯示 Windows 快捷鍵",
         trailing = { Toggle(p.showShortcutsWin, vm::setShowShortcutsWin) })
     DividerThin()
-    SettingRow(icon = Icons.Outlined.Tune, title = "Show macOS shortcuts",
+    SettingRow(icon = Icons.Outlined.Tune, title = "顯示 macOS 快捷鍵",
         trailing = { Toggle(p.showShortcutsMac, vm::setShowShortcutsMac) })
     DividerThin()
-    SettingRow(icon = Icons.Outlined.Tune, title = "Show Android nav buttons",
-        subtitle = "Back, Home, Recents row in Touchpad tab",
+    SettingRow(icon = Icons.Outlined.Tune, title = "顯示 Android 導覽按鈕",
+        subtitle = "在觸控板頁面顯示返回、首頁及最近使用按鈕",
         trailing = { Toggle(p.showAndroidNavButtons, vm::setShowAndroidNavButtons) })
 
-    SectionLabel("VOLUME BUTTONS")
+    SectionLabel("音量按鍵")
     VolumeButtonOptions(
         selected = p.volumeButtonAction,
         onSelect = vm::setVolumeButtonAction
@@ -174,114 +174,114 @@ private fun ControlsTab(p: AppPreferences, vm: SettingsViewModel) {
 
 @Composable
 private fun MouseTab(p: AppPreferences, vm: SettingsViewModel) {
-    SectionLabel("POINTER")
-    SliderSetting(icon = Icons.Outlined.Mouse, title = "Pointer speed",
+    SectionLabel("游標")
+    SliderSetting(icon = Icons.Outlined.Mouse, title = "游標速度",
         value = p.pointerSpeed, range = 1..20, onChange = vm::setPointerSpeed)
     DividerThin()
-    SliderSetting(icon = Icons.Outlined.Mouse, title = "Scroll speed",
+    SliderSetting(icon = Icons.Outlined.Mouse, title = "捲動速度",
         value = p.scrollSpeed, range = 1..10, onChange = vm::setScrollSpeed)
 
-    SectionLabel("BUTTON LAYOUT")
+    SectionLabel("按鈕配置")
     Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
         SegmentedRow(
-            options = listOf("Left+Right" to "left_right", "L+M+R" to "left_middle_right"),
+            options = listOf("左鍵＋右鍵" to "left_right", "L+M+R" to "left_middle_right"),
             selectedValue = p.mouseButtonLayout,
             onSelect = vm::setMouseButtonLayout
         )
     }
     Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
         SegmentedRow(
-            options = listOf("Top" to "top", "Bottom" to "bottom"),
+            options = listOf("上方" to "top", "下方" to "bottom"),
             selectedValue = p.mouseButtonsPosition,
             onSelect = vm::setMouseButtonsPosition
         )
     }
 
-    SectionLabel("SCROLL STRIP SIDE")
+    SectionLabel("捲動區位置")
     Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
         SegmentedRow(
-            options = listOf("Left" to "left", "Right" to "right"),
+            options = listOf("左側" to "left", "右側" to "right"),
             selectedValue = p.scrollBarPosition,
             onSelect = vm::setScrollBarPosition
         )
     }
 
-    SectionLabel("AIR MOUSE")
-    SliderSetting(icon = Icons.Outlined.Mouse, title = "Sensitivity",
+    SectionLabel("空中滑鼠")
+    SliderSetting(icon = Icons.Outlined.Mouse, title = "靈敏度",
         value = p.airMouseSensitivity, range = 1..20, onChange = vm::setAirMouseSensitivity)
     DividerThin()
-    SettingRow(icon = Icons.Outlined.Mouse, title = "Air mouse enabled",
-        subtitle = "Use phone tilt to move pointer",
+    SettingRow(icon = Icons.Outlined.Mouse, title = "啟用空中滑鼠",
+        subtitle = "透過傾斜手機移動游標",
         trailing = { Toggle(p.airMouseEnabled, vm::setAirMouseEnabled) })
     DividerThin()
-    SettingRow(icon = Icons.Outlined.Mouse, title = "Reverse direction",
-        subtitle = "Invert tilt for natural feel",
+    SettingRow(icon = Icons.Outlined.Mouse, title = "反轉方向",
+        subtitle = "反轉傾斜方向，符合自然操作習慣",
         trailing = { Toggle(p.airMouseInvert, vm::setAirMouseInvert) })
     // Only show game mode toggle if the device has the required sensor
     if (vm.isGameModeAvailable()) {
         DividerThin()
-        SettingRow(icon = Icons.Outlined.Mouse, title = "Game mode (no drift)",
-            subtitle = "Sensor fusion · drift-free · works on all screens",
+        SettingRow(icon = Icons.Outlined.Mouse, title = "遊戲模式（減少游標漂移）",
+            subtitle = "感測器融合・減少漂移・適用所有畫面",
             trailing = { Toggle(p.airMouseGameMode, vm::setAirMouseGameMode) })
     }
 
-    SectionLabel("AIR MOUSE BUTTONS")
-    SettingRow(icon = Icons.Outlined.Mouse, title = "Show LEFT click",
+    SectionLabel("空中滑鼠按鍵")
+    SettingRow(icon = Icons.Outlined.Mouse, title = "顯示滑鼠左鍵",
         trailing = { Toggle(p.airMouseShowLeft, vm::setAirMouseShowLeft) })
     DividerThin()
-    SettingRow(icon = Icons.Outlined.Mouse, title = "Show RIGHT click",
+    SettingRow(icon = Icons.Outlined.Mouse, title = "顯示滑鼠右鍵",
         trailing = { Toggle(p.airMouseShowRight, vm::setAirMouseShowRight) })
     DividerThin()
-    SettingRow(icon = Icons.Outlined.Mouse, title = "Show MIDDLE click",
+    SettingRow(icon = Icons.Outlined.Mouse, title = "顯示滑鼠中鍵",
         trailing = { Toggle(p.airMouseShowMiddle, vm::setAirMouseShowMiddle) })
     DividerThin()
-    SettingRow(icon = Icons.Outlined.Mouse, title = "Show RESET",
+    SettingRow(icon = Icons.Outlined.Mouse, title = "顯示重設按鈕",
         trailing = { Toggle(p.airMouseShowReset, vm::setAirMouseShowReset) })
 }
 
 @Composable
 private fun KeyboardTab(p: AppPreferences, vm: SettingsViewModel) {
-    SectionLabel("DEFAULT TARGET OS")
+    SectionLabel("預設目標作業系統")
     Text(
-        "Used when active profile is set to Auto",
+        "當使用中的設定檔設為自動時套用",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(start = 16.dp)
     )
     Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
         SegmentedRow(
-            options = listOf("Auto" to "auto", "Mac" to "mac", "Win" to "windows", "Linux" to "linux"),
+            options = listOf("自動" to "auto", "Mac" to "mac", "Windows" to "windows", "Linux" to "linux"),
             selectedValue = p.targetOs,
             onSelect = vm::setTargetOs
         )
     }
 
-    SectionLabel("INPUT")
-    SettingRow(icon = Icons.Outlined.Keyboard, title = "Direct input mode",
-        subtitle = "Send physical keys as HID",
+    SectionLabel("輸入")
+    SettingRow(icon = Icons.Outlined.Keyboard, title = "即時輸入模式",
+        subtitle = "將實體按鍵以 HID 訊號傳送",
         trailing = { Toggle(p.directInputMode, vm::setDirectInputMode) })
 
-    SectionLabel("KEYBOARD SECTIONS")
-    SettingRow(icon = Icons.Outlined.Keyboard, title = "Custom shortcuts",
-        subtitle = "My Shortcuts row",
+    SectionLabel("鍵盤區段")
+    SettingRow(icon = Icons.Outlined.Keyboard, title = "自訂快捷鍵",
+        subtitle = "我的快捷鍵列",
         trailing = { Toggle(p.showCustomShortcuts, vm::setShowCustomShortcuts) })
     DividerThin()
-    SettingRow(icon = Icons.Outlined.Keyboard, title = "Function keys",
-        subtitle = "F1 through F12",
+    SettingRow(icon = Icons.Outlined.Keyboard, title = "功能鍵",
+        subtitle = "F1 至 F12",
         trailing = { Toggle(p.showFKeys, vm::setShowFKeys) })
     DividerThin()
-    SettingRow(icon = Icons.Outlined.Keyboard, title = "Edit keys",
-        subtitle = "Backspace, Del, Home, End, PgUp, PgDn, Insert",
+    SettingRow(icon = Icons.Outlined.Keyboard, title = "編輯鍵",
+        subtitle = "退格、刪除、首頁、結尾、上頁、下頁、插入",
         trailing = { Toggle(p.showEdit, vm::setShowEdit) })
     DividerThin()
-    SettingRow(icon = Icons.Outlined.Keyboard, title = "Navigation arrows",
-        subtitle = "Arrow cluster",
+    SettingRow(icon = Icons.Outlined.Keyboard, title = "方向鍵",
+        subtitle = "方向鍵區",
         trailing = { Toggle(p.showArrows, vm::setShowArrows) })
 }
 
 @Composable
 private fun ProfilesTab(state: HostProfilesState?, vm: SettingsViewModel) {
-    SectionLabel("ACTIVE PROFILE")
+    SectionLabel("使用中的設定檔")
     Text(
         "Switch profile to remember a different host (Mac / PC / iPad / TV). Each profile keeps its own target OS and last device for one-tap reconnect.",
         style = MaterialTheme.typography.bodySmall,
@@ -347,7 +347,7 @@ private fun ProfileRow(
                     if (nameDraft.isNotBlank()) onRename(nameDraft.trim())
                     editing = false
                 }) {
-                    Icon(Icons.Outlined.Add, "Save", tint = MaterialTheme.colorScheme.primary)
+                    Icon(Icons.Outlined.Add, "儲存", tint = MaterialTheme.colorScheme.primary)
                 }
             } else {
                 Column(modifier = Modifier.weight(1f)) {
@@ -363,23 +363,23 @@ private fun ProfileRow(
                         onClick = onSelect,
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
-                    ) { Text("USE", style = MaterialTheme.typography.labelLarge, color = Color.White) }
+                    ) { Text("使用", style = MaterialTheme.typography.labelLarge, color = Color.White) }
                 } else {
-                    Text("ACTIVE", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                    Text("使用中", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 }
                 IconButton(onClick = { editing = true }) {
-                    Icon(Icons.Outlined.Tune, "Rename", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(Icons.Outlined.Tune, "重新命名", tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (canDelete) {
                     IconButton(onClick = onDelete) {
-                        Icon(Icons.Outlined.Delete, "Delete", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Icon(Icons.Outlined.Delete, "刪除", tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
         }
         Spacer(Modifier.height(8.dp))
         SegmentedRow(
-            options = listOf("Auto" to "auto", "Mac" to "mac", "Win" to "windows", "Linux" to "linux"),
+            options = listOf("自動" to "auto", "Mac" to "mac", "Windows" to "windows", "Linux" to "linux"),
             selectedValue = profile.targetOs,
             onSelect = onSetOs
         )
@@ -391,18 +391,18 @@ private fun AddProfileBlock(onAdd: (String, String) -> Unit) {
     var name by remember { mutableStateOf("") }
     var os by remember { mutableStateOf("auto") }
 
-    SectionLabel("ADD PROFILE")
+    SectionLabel("新增設定檔")
     Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
         OutlinedTextField(
             value = name,
             onValueChange = { name = it },
             singleLine = true,
-            label = { Text("Profile name (e.g. Living Room TV)") },
+            label = { Text("設定檔名稱（例如：客廳電視）") },
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(Modifier.height(8.dp))
         SegmentedRow(
-            options = listOf("Auto" to "auto", "Mac" to "mac", "Win" to "windows", "Linux" to "linux"),
+            options = listOf("自動" to "auto", "Mac" to "mac", "Windows" to "windows", "Linux" to "linux"),
             selectedValue = os,
             onSelect = { os = it }
         )
@@ -421,39 +421,39 @@ private fun AddProfileBlock(onAdd: (String, String) -> Unit) {
         ) {
             Icon(Icons.Outlined.Add, null, tint = Color.White)
             Spacer(Modifier.width(8.dp))
-            Text("ADD PROFILE", style = MaterialTheme.typography.labelLarge, color = Color.White)
+            Text("新增設定檔", style = MaterialTheme.typography.labelLarge, color = Color.White)
         }
     }
 }
 
 @Composable
 private fun DisplayTab(p: AppPreferences, vm: SettingsViewModel) {
-    SectionLabel("THEME")
+    SectionLabel("主題")
     Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
         SegmentedRow(
-            options = listOf("Light" to "light", "Dark" to "dark", "System" to "system"),
+            options = listOf("淺色" to "light", "深色" to "dark", "跟隨系統" to "system"),
             selectedValue = p.themeMode,
             onSelect = vm::setThemeMode
         )
     }
 
-    SectionLabel("BEHAVIOUR")
-    SettingRow(icon = Icons.Outlined.Brightness6, title = "Keep screen on",
+    SectionLabel("操作行為")
+    SettingRow(icon = Icons.Outlined.Brightness6, title = "保持螢幕開啟",
         trailing = { Toggle(p.keepScreenOn, vm::setKeepScreenOn) })
     DividerThin()
-    SettingRow(icon = Icons.Outlined.Brightness6, title = "Show over lock screen",
+    SettingRow(icon = Icons.Outlined.Brightness6, title = "鎖定畫面上方顯示",
         trailing = { Toggle(p.showOverLockScreen, vm::setShowOverLockScreen) })
     DividerThin()
-    SettingRow(icon = Icons.Outlined.Brightness6, title = "Touch vibrations",
+    SettingRow(icon = Icons.Outlined.Brightness6, title = "觸控震動回饋",
         trailing = { Toggle(p.touchVibrations, vm::setTouchVibrations) })
     DividerThin()
-    SettingRow(icon = Icons.Outlined.Brightness6, title = "Fullscreen mode",
+    SettingRow(icon = Icons.Outlined.Brightness6, title = "全螢幕模式",
         trailing = { Toggle(p.fullscreenMode, vm::setFullscreenMode) })
     DividerThin()
     SettingRow(
         icon = Icons.Outlined.Brightness6,
-        title = "Run in background",
-        subtitle = "Keep connected with a status bar notification",
+        title = "背景執行",
+        subtitle = "透過狀態列通知維持連線",
         trailing = { Toggle(p.backgroundServiceNotification, vm::setBackgroundServiceNotification) }
     )
 }
@@ -484,7 +484,7 @@ private fun AboutTab() {
         ) {
             Column {
                 Text(
-                    "LINKPAD",
+                    "關於 LINKPAD",
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -494,9 +494,9 @@ private fun AboutTab() {
                     runCatching {
                         val info = context.packageManager.getPackageInfo(context.packageName, 0)
                         val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P)
-                            info.longVersionCode else @Suppress("DEPRECATION") info.versionCode.toLong()
+                            info.longVersionCode else @Suppress("版本資訊") info.versionCode.toLong()
                         "v${info.versionName} (Build $code)"
-                    }.getOrDefault("Unknown version")
+                    }.getOrDefault("未知版本")
                 }
                 Text(
                     versionName,
@@ -505,14 +505,14 @@ private fun AboutTab() {
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "Wireless keyboard, mouse and media remote over Bluetooth.",
+                    "透過藍牙將手機變成無線鍵盤、滑鼠及媒體遙控器。",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
             }
         }
 
-        SectionLabel("DEVELOPER")
+        SectionLabel("開發者")
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -548,14 +548,14 @@ private fun AboutTab() {
                 Spacer(Modifier.width(14.dp))
                 Column {
                     Text(DEVELOPER_NAME, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
-                    Text("Author and maintainer", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("作者與維護者", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
 
-        SectionLabel("SOURCE")
+        SectionLabel("原始碼")
         Text(
-            "View the source on GitHub. Open issues for bugs in Touchpad, Home, Media or any other screen.",
+            "前往 GitHub 查看原始碼。如遇觸控板、首頁、媒體或其他畫面問題，歡迎回報。",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 0.dp)
@@ -573,7 +573,7 @@ private fun AboutTab() {
         ) {
             GitHubMark(tint = Color.White, size = 22.dp)
             Spacer(Modifier.width(10.dp))
-            Text("VIEW ON GITHUB", style = MaterialTheme.typography.labelLarge, color = Color.White)
+            Text("在 GitHub 查看", style = MaterialTheme.typography.labelLarge, color = Color.White)
             Spacer(Modifier.width(8.dp))
             Icon(Icons.Outlined.OpenInNew, null, tint = Color.White, modifier = Modifier.size(16.dp))
         }
@@ -587,9 +587,9 @@ private fun VolumeButtonOptions(selected: String, onSelect: (String) -> Unit) {
     Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
         SegmentedRow(
             options = listOf(
-                "Remote"   to "remote",
-                "System"   to "system",
-                "Vol↑=L/↓=R" to "up_left_down_right"
+                "遙控器"   to "remote",
+                "跟隨系統"   to "system",
+                "音量上＝左鍵／下＝右鍵" to "up_left_down_right"
             ),
             selectedValue = selected,
             onSelect = onSelect
