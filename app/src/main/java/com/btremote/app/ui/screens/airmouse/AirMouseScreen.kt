@@ -131,10 +131,10 @@ fun AirMouseScreen(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     when {
-                        !sensorAvailable            -> "No Gyroscope"
-                        enabled && gameMode && gameModeAvailable -> "Game Mode Active"
-                        enabled                     -> "Air Mouse ON"
-                        else                        -> "Air Mouse OFF"
+                        !sensorAvailable            -> "沒有陀螺儀"
+                        enabled && gameMode && gameModeAvailable -> "遊戲模式已啟用"
+                        enabled                     -> "空中滑鼠已開啟"
+                        else                        -> "空中滑鼠已關閉"
                     },
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                     color = if (enabled && sensorAvailable)
@@ -144,10 +144,10 @@ fun AirMouseScreen(
                 )
                 Text(
                     when {
-                        !sensorAvailable                         -> "Gyroscope unavailable on this device"
-                        enabled && gameMode && gameModeAvailable -> "Drift-free · Works on all screens"
-                        enabled                                  -> "Tilt phone to move cursor"
-                        else                                     -> "Enable below or in Settings → Mouse"
+                        !sensorAvailable                         -> "此裝置不支援陀螺儀"
+                        enabled && gameMode && gameModeAvailable -> "穩定不飄移・適用所有畫面"
+                        enabled                                  -> "傾斜手機即可移動游標"
+                        else                                     -> "請在下方或「設定 → 滑鼠」中啟用"
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -241,7 +241,7 @@ fun AirMouseScreen(
                     )
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        if (!sensorAvailable) "No gyroscope" else "Air Mouse OFF",
+                        if (!sensorAvailable) "沒有陀螺儀" else "空中滑鼠已關閉",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
                     )
@@ -263,10 +263,10 @@ fun AirMouseScreen(
 
         // ── Click buttons row ──────────────────────────────────────────
         val buttons = buildList {
-            if (showReset)  add("RESET"  to { viewModel.calibrate() })
-            if (showLeft)   add("LEFT"   to { viewModel.leftClick() })
-            if (showMiddle) add("MIDDLE" to { viewModel.middleClick() })
-            if (showRight)  add("RIGHT"  to { viewModel.rightClick() })
+            if (showReset)  add("重設"  to { viewModel.calibrate() })
+            if (showLeft)   add("左鍵"   to { viewModel.leftClick() })
+            if (showMiddle) add("中鍵" to { viewModel.middleClick() })
+            if (showRight)  add("右鍵"  to { viewModel.rightClick() })
         }
 
         if (buttons.isNotEmpty()) {
@@ -276,7 +276,7 @@ fun AirMouseScreen(
             ) {
                 buttons.forEach { (label, action) ->
                     when (label) {
-                        "LEFT", "RIGHT" -> Button(
+                        "左鍵", "右鍵" -> Button(
                             onClick = action,
                             modifier = Modifier.weight(1f).height(56.dp),
                             shape = RoundedCornerShape(14.dp),
@@ -285,7 +285,7 @@ fun AirMouseScreen(
                             )
                         ) { Text(label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold) }
 
-                        "MIDDLE" -> FilledTonalButton(
+                        "中鍵" -> FilledTonalButton(
                             onClick = action,
                             modifier = Modifier.weight(1f).height(56.dp),
                             shape = RoundedCornerShape(14.dp)
