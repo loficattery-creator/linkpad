@@ -67,6 +67,7 @@ class HidService : Service() {
     @Volatile private var lastConnectedAddress: String? = null
     @Volatile private var userInitiatedDisconnect = false
     private var reconnectAttempts = 0
+    private var reconnectJob: kotlinx.coroutines.Job? = null
     private val maxReconnectAttempts = 5
 
     private val executor = Executors.newSingleThreadExecutor()
@@ -259,13 +260,17 @@ class HidService : Service() {
     }
 
     // BUG 1 — Connection timeout: wrap connect in withTimeout(15s)
-    fun connectToDevice(device: BluetoothDevice) {
+    fun connectToDevice(device: BluetoothDevice, automaticReconnect: Boolean = false) {
         if (!hasBluetoothConnectPermission()) {
             _connectionState.value = ConnectionState.Error("Missing BLUETOOTH_CONNECT permission")
             return
         }
         userInitiatedDisconnect = false
-        reconnectAttempts = 0
+        if (!automaticReconnect) {
+            reconnectJob?.cancel()
+            reconnectJob = null
+            reconnectAttempts = 0
+        }
         val bond = device.bondState
         if (bond != BluetoothDevice.BOND_BONDED) {
             ensureDiscoverable()
@@ -317,6 +322,8 @@ class HidService : Service() {
         val state = _connectionState.value
         if (state is ConnectionState.Connected) {
             userInitiatedDisconnect = true
+            reconnectJob?.cancel()
+            reconnectJob = null
             try {
                 proxy.disconnect(state.device)
             } catch (t: Throwable) {
@@ -339,12 +346,13 @@ class HidService : Service() {
             else -> 48_000L
         }
         reconnectAttempts++
+        if (reconnectJob?.isActive == true) return
         Log.i(TAG, "Scheduling auto-reconnect attempt $reconnectAttempts in ${delayMs}ms")
-        serviceScope.launch {
+        reconnectJob = serviceScope.launch {
             delay(delayMs)
             if (_connectionState.value !is ConnectionState.Connected && !userInitiatedDisconnect) {
                 Log.i(TAG, "Auto-reconnecting to ${device.address}")
-                connectToDevice(device)
+                connectToDevice(device, automaticReconnect = true)
             }
         }
     }
@@ -507,6 +515,8 @@ class HidService : Service() {
                     _connectionState.value = ConnectionState.Connected(device)
                     reportSender.attach(hidDevice, device)
                     updateNotification(lastNotificationText)
+                    reconnectJob?.cancel()
+                    reconnectJob = null
                     reconnectAttempts = 0
                     // BUG 3 — Null pendingTarget only after confirmed STATE_CONNECTED
                     if (pendingTarget?.address == device.address) pendingTarget = null
