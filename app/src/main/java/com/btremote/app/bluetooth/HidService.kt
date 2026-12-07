@@ -299,20 +299,40 @@ class HidService : Service() {
                     }
                 } else {
                     // Fire connect — result arrives via onConnectionStateChanged callback (async)
-                    proxy.connect(device)
-                    // FIX: Watch state flow for 15s; if still Connecting, surface a timeout error
-                    // (withTimeout around proxy.connect is wrong — it's fire-and-forget)
-                    serviceScope.launch {
-                        delay(15_000L)
-                        val cur = _connectionState.value
-                        if (cur is ConnectionState.Connecting && cur.device.address == device.address) {
-                            Log.w(TAG, "Connection timed out for ${device.address}")
-                            _connectionState.value = ConnectionState.Error("Connection timed out")
+                    val accepted = proxy.connect(device)
+                    if (!accepted) {
+                        Log.w(TAG, "HID connect request rejected for ${device.address}")
+                        if (automaticReconnect) {
+                            _connectionState.value = ConnectionState.Disconnected
+                            scheduleAutoReconnect(device)
+                        } else {
+                            _connectionState.value = ConnectionState.Error("Bluetooth HID 連線要求遭拒")
+                        }
+                    } else {
+                        // The HID connect call is asynchronous; confirm it through the profile callback.
+                        serviceScope.launch {
+                            delay(15_000L)
+                            val cur = _connectionState.value
+                            if (cur is ConnectionState.Connecting && cur.device.address == device.address) {
+                                Log.w(TAG, "Connection timed out for ${device.address}")
+                                if (automaticReconnect) {
+                                    _connectionState.value = ConnectionState.Disconnected
+                                    scheduleAutoReconnect(device)
+                                } else {
+                                    _connectionState.value = ConnectionState.Error("Connection timed out")
+                                }
+                            }
                         }
                     }
                 }
             } catch (t: Throwable) {
-                _connectionState.value = ConnectionState.Error("connect: ${t.message}")
+                Log.w(TAG, "HID connect failed for ${device.address}: ${t.message}", t)
+                if (automaticReconnect) {
+                    _connectionState.value = ConnectionState.Disconnected
+                    scheduleAutoReconnect(device)
+                } else {
+                    _connectionState.value = ConnectionState.Error("connect: ${t.message}")
+                }
             }
         }
     }
@@ -334,6 +354,7 @@ class HidService : Service() {
 
     // BUG 2 — Auto-reconnect with exponential backoff
     private fun scheduleAutoReconnect(device: BluetoothDevice) {
+        if (reconnectJob?.isActive == true) return
         if (reconnectAttempts >= maxReconnectAttempts) {
             Log.i(TAG, "Max reconnect attempts reached for ${device.address}")
             return
@@ -346,7 +367,6 @@ class HidService : Service() {
             else -> 48_000L
         }
         reconnectAttempts++
-        if (reconnectJob?.isActive == true) return
         Log.i(TAG, "Scheduling auto-reconnect attempt $reconnectAttempts in ${delayMs}ms")
         reconnectJob = serviceScope.launch {
             delay(delayMs)
