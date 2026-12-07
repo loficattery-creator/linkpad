@@ -82,7 +82,7 @@ fun MediaScreen(
     ) {
         // Section label
         Text(
-            "MEDIA CONTROL",
+            "媒體控制",
             style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 2.sp),
             color = GlowPrimary.copy(alpha = 0.8f),
             modifier = Modifier.padding(start = 4.dp, bottom = 4.dp)
@@ -95,25 +95,25 @@ fun MediaScreen(
         ) {
             QuickControlButton(
                 icon = Icons.Outlined.BrightnessLow,
-                label = "BRIGHT –",
+                label = "亮度－",
                 accentColor = GlowCyan,
                 modifier = Modifier.weight(1f)
             ) { viewModel.send(ConsumerUsage.BRIGHTNESS_DOWN) }
             QuickControlButton(
                 icon = Icons.Outlined.VolumeDown,
-                label = "VOL –",
+                label = "音量－",
                 accentColor = GlowPrimary,
                 modifier = Modifier.weight(1f)
             ) { viewModel.send(ConsumerUsage.VOLUME_DOWN) }
             QuickControlButton(
                 icon = Icons.Outlined.VolumeUp,
-                label = "VOL +",
+                label = "音量＋",
                 accentColor = GlowPrimary,
                 modifier = Modifier.weight(1f)
             ) { viewModel.send(ConsumerUsage.VOLUME_UP) }
             QuickControlButton(
                 icon = Icons.Outlined.BrightnessHigh,
-                label = "BRIGHT +",
+                label = "亮度＋",
                 accentColor = GlowCyan,
                 modifier = Modifier.weight(1f)
             ) { viewModel.send(ConsumerUsage.BRIGHTNESS_UP) }
@@ -142,7 +142,7 @@ fun MediaScreen(
         ) {
             TransportButton(
                 icon = Icons.Outlined.SkipPrevious,
-                label = "PREV",
+                label = "上一首",
                 accentColor = GlowPink,
                 modifier = Modifier.weight(1f),
                 onClick = { viewModel.send(ConsumerUsage.PREV_TRACK) }
@@ -150,7 +150,7 @@ fun MediaScreen(
 
             TransportButton(
                 icon = Icons.Outlined.FastRewind,
-                label = "RW",
+                label = "倒轉",
                 accentColor = GlowPink,
                 modifier = Modifier.weight(1f),
                 onClick = { viewModel.seekBackward() },
@@ -160,7 +160,7 @@ fun MediaScreen(
 
             TransportButton(
                 icon = Icons.Outlined.FastForward,
-                label = "FF",
+                label = "快轉",
                 accentColor = GlowPink,
                 modifier = Modifier.weight(1f),
                 onClick = { viewModel.seekForward() },
@@ -170,7 +170,7 @@ fun MediaScreen(
 
             TransportButton(
                 icon = Icons.Outlined.SkipNext,
-                label = "NEXT",
+                label = "下一首",
                 accentColor = GlowPink,
                 modifier = Modifier.weight(1f),
                 onClick = { viewModel.send(ConsumerUsage.NEXT_TRACK) }
@@ -243,7 +243,7 @@ private fun PlayPauseButton(isPlaying: Boolean, onClick: () -> Unit) {
     ) {
         Icon(
             imageVector = if (isPlaying) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
-            contentDescription = "Play/Pause",
+            contentDescription = "播放／暫停",
             tint = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.size(48.dp)
         )
@@ -450,13 +450,13 @@ private fun MutePill(onClick: () -> Unit) {
     ) {
         Icon(
             imageVector = Icons.Outlined.VolumeOff,
-            contentDescription = "Mute",
+            contentDescription = "靜音",
             tint = if (pressed) ErrorRed else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
             modifier = Modifier.size(18.dp)
         )
         Spacer(Modifier.width(8.dp))
         Text(
-            text = "MUTE",
+            text = "靜音",
             style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 1.5.sp),
             color = if (pressed) ErrorRed else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f)
         )
