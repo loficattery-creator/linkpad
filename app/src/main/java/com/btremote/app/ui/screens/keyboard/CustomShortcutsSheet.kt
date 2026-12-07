@@ -110,23 +110,23 @@ private fun keyLabel(code: Int): String? {
     if (code == 0) return null
     val k = HidKeyCode.values().firstOrNull { it.code.toInt() and 0xFF == code } ?: return null
     return when (k) {
-        HidKeyCode.SPACE -> "Space"
-        HidKeyCode.ENTER -> "Enter"
-        HidKeyCode.ESCAPE -> "Esc"
+        HidKeyCode.SPACE -> "空白鍵"
+        HidKeyCode.ENTER -> "輸入"
+        HidKeyCode.ESCAPE -> "退出"
         HidKeyCode.BACKSPACE -> "⌫"
-        HidKeyCode.DELETE -> "Del"
-        HidKeyCode.TAB -> "Tab"
+        HidKeyCode.DELETE -> "刪除"
+        HidKeyCode.TAB -> "定位鍵"
         HidKeyCode.UP_ARROW -> "↑"
         HidKeyCode.DOWN_ARROW -> "↓"
         HidKeyCode.LEFT_ARROW -> "←"
         HidKeyCode.RIGHT_ARROW -> "→"
-        HidKeyCode.PAGE_UP -> "PgUp"
-        HidKeyCode.PAGE_DOWN -> "PgDn"
-        HidKeyCode.CAPS_LOCK -> "Caps"
-        HidKeyCode.PRINT_SCREEN -> "PrtSc"
-        HidKeyCode.HOME -> "Home"
-        HidKeyCode.END -> "End"
-        HidKeyCode.INSERT -> "Ins"
+        HidKeyCode.PAGE_UP -> "上頁"
+        HidKeyCode.PAGE_DOWN -> "下頁"
+        HidKeyCode.CAPS_LOCK -> "大寫鎖定"
+        HidKeyCode.PRINT_SCREEN -> "截圖鍵"
+        HidKeyCode.HOME -> "首頁"
+        HidKeyCode.END -> "結尾"
+        HidKeyCode.INSERT -> "插入"
         else -> when {
             k.name.length == 1 -> k.name
             k.name.startsWith("NUM_") -> k.name.removePrefix("NUM_")
@@ -179,7 +179,7 @@ fun CustomShortcutRow(
                     .pointerInput(Unit) { detectTapGestures(onTap = { onAdd() }) },
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Outlined.Add, "Add shortcut", tint = GlowPrimary, modifier = Modifier.size(18.dp))
+                Icon(Icons.Outlined.Add, "新增快捷鍵", tint = GlowPrimary, modifier = Modifier.size(18.dp))
             }
         }
     }
@@ -308,7 +308,7 @@ private fun ShortcutActionsDialog(
                 ) {
                     // Edit Button
                     ActionRowButton(
-                        label = "Edit Shortcut",
+                        label = "編輯快捷鍵",
                         icon = Icons.Outlined.Edit,
                         color = accent
                     ) {
@@ -318,7 +318,7 @@ private fun ShortcutActionsDialog(
 
                     // Delete Button
                     ActionRowButton(
-                        label = "Delete Shortcut",
+                        label = "刪除快捷鍵",
                         icon = Icons.Outlined.Delete,
                         color = GlowPink
                     ) {
@@ -338,7 +338,7 @@ private fun ShortcutActionsDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Cancel",
+                        text = "取消",
                         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -396,7 +396,7 @@ fun CustomShortcutEditorDialog(
     var selectedOs by remember { mutableStateOf(existing?.os ?: "both") }
     var modifiers  by remember { mutableIntStateOf(existing?.modifiers ?: 0) }
     var keyCode    by remember { mutableIntStateOf(existing?.keyCode ?: 0) }
-    var keyGroup   by remember { mutableStateOf("Letters") }
+    var keyGroup   by remember { mutableStateOf("字母") }
 
     // ── Key data computed once at dialog root — NOT inside nested lambdas ──
     // This ensures Compose tracks keyGroup reads at the right recomposition scope.
@@ -417,9 +417,9 @@ fun CustomShortcutEditorDialog(
     }
     // Recomputed every time keyGroup state changes — at dialog root scope
     val activeKeys: List<HidKeyCode> = when (keyGroup) {
-        "Numbers" -> numbers
-        "F-Keys"  -> fkeys
-        "Special" -> special
+        "數字" -> numbers
+        "功能鍵"  -> fkeys
+        "特殊按鍵" -> special
         else      -> letters
     }
 
@@ -462,7 +462,7 @@ fun CustomShortcutEditorDialog(
                     Spacer(Modifier.width(10.dp))
                     Column {
                         Text(
-                            if (existing == null) "New Shortcut" else "Edit Shortcut",
+                            if (existing == null) "新增快捷鍵" else "編輯快捷鍵",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -481,14 +481,14 @@ fun CustomShortcutEditorDialog(
                     }
                     Spacer(Modifier.weight(1f))
                     IconButton(onClick = onDismiss, modifier = Modifier.size(30.dp)) {
-                        Icon(Icons.Outlined.Close, "Cancel", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Outlined.Close, "取消", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
                     }
                 }
 
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f))
 
                 // ── Button name ─────────────────────────────────────────────
-                DialogSection("BUTTON NAME") {
+                DialogSection("按鈕名稱") {
                     BasicTextField(
                         value = label,
                         onValueChange = { if (it.length <= 20) label = it },
@@ -515,7 +515,7 @@ fun CustomShortcutEditorDialog(
                                     .padding(horizontal = 12.dp, vertical = 11.dp)
                             ) {
                                 if (label.isEmpty()) Text(
-                                    "e.g.  Screenshot, Mission Control, Snap Left…",
+                                    "例如：截圖、任務控制、視窗靠左…",
                                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
                                     fontSize = 13.sp
                                 )
@@ -526,12 +526,12 @@ fun CustomShortcutEditorDialog(
                 }
 
                 // ── Platform ────────────────────────────────────────────────
-                DialogSection("PLATFORM") {
+                DialogSection("適用平台") {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf(
                             Triple("mac",  "macOS ⌘", GlowCyan),
                             Triple("win",  "Windows ⊞", GlowPrimary),
-                            Triple("both", "Both ✦", NeonGreen)
+                            Triple("both", "兩者皆可 ✦", NeonGreen)
                         ).forEach { (os, lbl, col) ->
                             PlatformToggle(lbl, col, selectedOs == os) { selectedOs = os }
                         }
@@ -539,7 +539,7 @@ fun CustomShortcutEditorDialog(
                 }
 
                 // ── Modifier keys — 2×2 grid, large tap targets ─────────────
-                DialogSection("MODIFIER KEYS") {
+                DialogSection("修飾鍵") {
                     // Two rows of two keys each — avoids FlowRow touch bleeding
                     val rows = modKeys.chunked(2)
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -565,7 +565,7 @@ fun CustomShortcutEditorDialog(
                 }
 
                 // ── Key picker ──────────────────────────────────────────────
-                DialogSection("KEY  (optional for modifier-only shortcuts)") {
+                DialogSection("按鍵（僅使用修飾鍵時可留空）") {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
 
                         // Tab row — plain Row, no LazyRow recycling bugs
@@ -573,7 +573,7 @@ fun CustomShortcutEditorDialog(
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
                             modifier = Modifier.horizontalScroll(rememberScrollState())
                         ) {
-                            listOf("Letters", "Numbers", "F-Keys", "Special").forEach { group ->
+                            listOf("字母", "數字", "功能鍵", "特殊按鍵").forEach { group ->
                                 val sel = keyGroup == group
                                 Box(
                                     modifier = Modifier
@@ -615,8 +615,8 @@ fun CustomShortcutEditorDialog(
                 }
 
                 // ── Validation messages ─────────────────────────────────────
-                if (labelError) Text("⚠  Enter a button name", style = MaterialTheme.typography.labelSmall, color = GlowPink)
-                if (comboError) Text("⚠  Choose at least one modifier key or key", style = MaterialTheme.typography.labelSmall, color = GlowPink)
+                if (labelError) Text("⚠  請輸入按鈕名稱", style = MaterialTheme.typography.labelSmall, color = GlowPink)
+                if (comboError) Text("⚠  請至少選擇一個修飾鍵或一般按鍵", style = MaterialTheme.typography.labelSmall, color = GlowPink)
 
                 // ── Save button ─────────────────────────────────────────────
                 val canSave = !labelError && !comboError
@@ -648,7 +648,7 @@ fun CustomShortcutEditorDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        if (existing == null) "ADD SHORTCUT" else "SAVE CHANGES",
+                        if (existing == null) "新增快捷鍵" else "儲存變更",
                         style = MaterialTheme.typography.labelLarge.copy(
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 1.2.sp
