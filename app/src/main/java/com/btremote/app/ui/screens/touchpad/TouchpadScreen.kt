@@ -230,7 +230,7 @@ private fun TouchSurface(
         ) {
             // Subtle hint overlays on the touchpad surface
             Text(
-                "TOUCHPAD",
+                "觸控板",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.outline,
                 modifier = Modifier.align(Alignment.TopStart).padding(20.dp)
@@ -242,7 +242,7 @@ private fun TouchSurface(
                 modifier = Modifier.size(64.dp).align(Alignment.Center)
             )
             Text(
-                "Use like touchpad",
+                "像使用筆電觸控板一樣操作",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.outline.copy(alpha = 0.7f),
                 modifier = Modifier.align(Alignment.BottomCenter).padding(20.dp)
@@ -275,19 +275,19 @@ private fun AndroidNavRow(viewModel: TouchpadViewModel) {
         // Back
         AndroidNavButton(
             icon = Icons.AutoMirrored.Outlined.ArrowBack,
-            label = "Back",
+            label = "返回",
             modifier = Modifier.weight(1f)
         ) { haptic.performHapticFeedback(HapticFeedbackType.LongPress); viewModel.sendConsumer(ConsumerUsage.AC_BACK) }
         // Home
         AndroidNavButton(
             icon = Icons.Outlined.Home,
-            label = "Home",
+            label = "首頁",
             modifier = Modifier.weight(1f)
         ) { haptic.performHapticFeedback(HapticFeedbackType.LongPress); viewModel.sendConsumer(ConsumerUsage.AC_HOME) }
         // Recents (App Switcher) — sent as Super+Tab (common HID mapping)
         AndroidNavButton(
             icon = Icons.Outlined.ViewCarousel,
-            label = "Recents",
+            label = "最近使用",
             modifier = Modifier.weight(1f)
         ) { haptic.performHapticFeedback(HapticFeedbackType.LongPress); viewModel.recentApps() }
     }
@@ -371,7 +371,7 @@ private fun ScrollStrip(
         ) {
             Icon(
                 Icons.Outlined.KeyboardArrowUp,
-                "Scroll up",
+                "向上捲動",
                 tint = MaterialTheme.colorScheme.outline,
                 modifier = Modifier.size(20.dp)
             )
@@ -383,7 +383,7 @@ private fun ScrollStrip(
             )
             Icon(
                 Icons.Outlined.KeyboardArrowDown,
-                "Scroll down",
+                "向下捲動",
                 tint = MaterialTheme.colorScheme.outline,
                 modifier = Modifier.size(20.dp)
             )
@@ -400,7 +400,7 @@ private fun ButtonsRow(layout: String, viewModel: TouchpadViewModel) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         MouseButton(
-            label = "LEFT",
+            label = "左鍵",
             style = MouseButtonStyle.PRIMARY,
             modifier = Modifier.weight(1f),
             onPressChange = { viewModel.buttonPress(MouseButtonMask.LEFT, it) }
@@ -409,7 +409,7 @@ private fun ButtonsRow(layout: String, viewModel: TouchpadViewModel) {
             MiddleButton(viewModel)
         }
         MouseButton(
-            label = "RIGHT",
+            label = "右鍵",
             style = MouseButtonStyle.NEUTRAL,
             modifier = Modifier.weight(1f),
             onPressChange = { viewModel.buttonPress(MouseButtonMask.RIGHT, it) }
