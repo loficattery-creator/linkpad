@@ -72,12 +72,12 @@ import com.btremote.app.ui.theme.GlowPrimary
 import com.btremote.app.ui.theme.NeonGreen
 
 private enum class Tab(val label: String, val icon: ImageVector, val accentColor: @Composable () -> Color) {
-    Touchpad("Pad",      Icons.Outlined.Mouse,            { GlowPrimary }),
-    Keyboard("Keys",     Icons.Outlined.Keyboard,         { GlowCyan }),
-    AirMouse("Air",      Icons.Outlined.Navigation,       { GlowPink }),
-    Media   ("Media",    Icons.Outlined.PlayCircleOutline, { NeonGreen }),
-    TvRemote("TV",       Icons.Outlined.Tv,               { Color(0xFFFFD93D) }),
-    Connect ("Connect",  Icons.Outlined.Bluetooth,        { GlowCyan })
+    Touchpad("觸控板",      Icons.Outlined.Mouse,            { GlowPrimary }),
+    Keyboard("鍵盤",     Icons.Outlined.Keyboard,         { GlowCyan }),
+    AirMouse("空中滑鼠",      Icons.Outlined.Navigation,       { GlowPink }),
+    Media   ("媒體",    Icons.Outlined.PlayCircleOutline, { NeonGreen }),
+    TvRemote("電視遙控",       Icons.Outlined.Tv,               { Color(0xFFFFD93D) }),
+    Connect ("連線",  Icons.Outlined.Bluetooth,        { GlowCyan })
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -105,7 +105,7 @@ fun HomeScreen(
                 },
                 actions = {
                     IconButton(onClick = onOpenSettings) {
-                        Icon(Icons.Outlined.Settings, "Settings", tint = MaterialTheme.colorScheme.onSurface)
+                        Icon(Icons.Outlined.Settings, "設定", tint = MaterialTheme.colorScheme.onSurface)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
