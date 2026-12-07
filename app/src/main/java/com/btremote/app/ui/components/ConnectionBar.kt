@@ -70,7 +70,7 @@ import com.btremote.app.ui.theme.SuccessGreen
  * Tapping the bar (when connected) expands a dropdown listing:
  *   • Current connection (checked)
  *   • Paired history (tap to switch)
- *   • "Scan for devices" row
+ *   • "搜尋裝置" row
  */
 @Composable
 fun ConnectionBar(
@@ -96,10 +96,10 @@ fun ConnectionBar(
     }
 
     val label = when (state) {
-        is ConnectionState.Connected  -> state.deviceName ?: "Connected"
-        is ConnectionState.Connecting -> "Connecting…"
-        is ConnectionState.Error      -> "Error: ${state.message}"
-        else                          -> "Not connected"
+        is ConnectionState.Connected  -> state.deviceName ?: "已連線"
+        is ConnectionState.Connecting -> "連線中…"
+        is ConnectionState.Error      -> "錯誤：${state.message}"
+        else                          -> "尚未連線"
     }
 
     val barBorderColor by animateColorAsState(
@@ -185,7 +185,7 @@ fun ConnectionBar(
             if (connected || pairedHistory.isNotEmpty()) {
                 Icon(
                     imageVector = if (expanded) Icons.Outlined.KeyboardArrowUp else Icons.Outlined.KeyboardArrowDown,
-                    contentDescription = "Expand device list",
+                    contentDescription = "展開裝置清單",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp)
                 )
@@ -196,11 +196,11 @@ fun ConnectionBar(
             if (!connected && pairedHistory.isEmpty()) {
                 if (onQuickPair != null && !quickPairLabel.isNullOrBlank()) {
                     TextButton(onClick = onQuickPair) {
-                        Text("⚡ QUICK", color = GlowCyan, style = MaterialTheme.typography.labelLarge)
+                        Text("⚡ 快速", color = GlowCyan, style = MaterialTheme.typography.labelLarge)
                     }
                 }
                 TextButton(onClick = onClick) {
-                    Text("CONNECT", color = GlowPrimary, style = MaterialTheme.typography.labelLarge)
+                    Text("連線", color = GlowPrimary, style = MaterialTheme.typography.labelLarge)
                 }
             }
         }
@@ -268,7 +268,7 @@ private fun DeviceDropdown(
         if (currentDeviceName != null) {
             DropdownRow(
                 label    = currentDeviceName,
-                sublabel = "Connected",
+                sublabel = "已連線",
                 isActive = true,
                 onClick  = onDismiss
             ) {
@@ -277,8 +277,8 @@ private fun DeviceDropdown(
             // Disconnect button
             if (onDisconnect != null) {
                 DropdownRow(
-                    label    = "Disconnect",
-                    sublabel = "End current session",
+                    label    = "中斷連線",
+                    sublabel = "結束目前連線",
                     isActive = false,
                     onClick  = { onDisconnect() }
                 ) {
@@ -311,7 +311,7 @@ private fun DeviceDropdown(
                     ) {
                         Icon(
                             Icons.Outlined.Delete,
-                            "Forget",
+                            "取消配對",
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(16.dp)
                         )
@@ -334,7 +334,7 @@ private fun DeviceDropdown(
         // Quick pair
         if (onQuickPair != null && !quickPairLabel.isNullOrBlank()) {
             DropdownRow(
-                label    = "Quick Reconnect",
+                label    = "快速重新連線",
                 sublabel = quickPairLabel,
                 isActive = false,
                 onClick  = { onQuickPair(); onDismiss() }
@@ -345,8 +345,8 @@ private fun DeviceDropdown(
 
         // Scan row
         DropdownRow(
-            label    = "Scan for devices",
-            sublabel = "Discover new Bluetooth devices",
+            label    = "搜尋裝置",
+            sublabel = "搜尋新的藍牙裝置",
             isActive = false,
             onClick  = onScanRequested
         ) {
