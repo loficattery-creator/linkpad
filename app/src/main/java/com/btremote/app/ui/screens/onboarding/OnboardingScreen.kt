@@ -74,29 +74,29 @@ private val pages = listOf(
     OnboardPage(
         icon = Icons.Outlined.PlayCircleOutline,
         iconColor = GlowPrimary,
-        title = "Welcome to Linkpad",
-        subtitle = "Your phone, your remote",
+        title = "歡迎使用 Linkpad",
+        subtitle = "讓手機成為你的遙控器",
         detail = "Turn your Android into a wireless keyboard, mouse, and media remote for any Bluetooth device — no extra software needed."
     ),
     OnboardPage(
         icon = Icons.Outlined.Lock,
         iconColor = GlowCyan,
-        title = "Bluetooth Permissions",
-        subtitle = "One-time setup",
+        title = "藍牙權限",
+        subtitle = "僅需設定一次",
         detail = "Linkpad needs Bluetooth access to connect to your devices. Tap \"Grant\" on the next dialog — permissions are used only for Bluetooth HID control."
     ),
     OnboardPage(
         icon = Icons.Outlined.Bluetooth,
         iconColor = GlowPink,
-        title = "Pair Your First Device",
-        subtitle = "Mac · PC · iPad · TV",
+        title = "配對第一台裝置",
+        subtitle = "Mac・電腦・iPad・電視",
         detail = "Open the Connect tab, tap Scan, and select your device. It will appear as \"Linkpad\" in your Bluetooth settings. Accept the pairing — done!"
     ),
     OnboardPage(
         icon = Icons.Outlined.Check,
         iconColor = NeonGreen,
-        title = "You're All Set",
-        subtitle = "Start controlling",
+        title = "一切準備就緒",
+        subtitle = "開始遙控",
         detail = "Use the Touchpad, Keyboard, Air Mouse, Media, or TV Remote tabs. Swipe between them anytime. Enjoy!"
     )
 )
@@ -159,7 +159,7 @@ fun OnboardingScreen(
                 .statusBarsPadding()
                 .padding(16.dp)
         ) {
-            Text("Skip", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
+            Text("略過", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
         }
 
         Column(
@@ -293,7 +293,7 @@ fun OnboardingScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    if (isLast) "GET STARTED" else "NEXT",
+                    if (isLast) "開始使用" else "下一步",
                     style = MaterialTheme.typography.labelLarge.copy(
                         fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp
                     ),
