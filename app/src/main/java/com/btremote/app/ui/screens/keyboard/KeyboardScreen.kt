@@ -118,7 +118,7 @@ fun KeyboardScreen(
                     modifier = Modifier.size(18.dp)
                 )
                 Text(
-                    "Direct Input Mode — every keystroke is sent immediately as raw HID",
+                    "即時輸入模式 — 每次按鍵都會立即以 HID 訊號傳送",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -129,7 +129,7 @@ fun KeyboardScreen(
 
         if (showCustomShortcuts) {
             // ── MY SHORTCUTS — always visible if enabled; shows empty + add chip if none yet ──
-            SectionLabel("MY SHORTCUTS")
+            SectionLabel("我的快捷鍵")
             CustomShortcutRow(
                 shortcuts = customShortcuts,
                 targetOs  = targetOs,
@@ -141,23 +141,23 @@ fun KeyboardScreen(
         }
 
         if (showShortcutsWin) {
-            SectionLabel("WINDOWS SHORTCUTS")
+            SectionLabel("Windows 快捷鍵")
             ShortcutChips(viewModel, "windows")
         }
         if (showShortcutsMac) {
-            SectionLabel("MACOS SHORTCUTS")
+            SectionLabel("macOS 快捷鍵")
             ShortcutChips(viewModel, "mac")
         }
         if (showFKeys) {
-            SectionLabel("FUNCTION KEYS")
+            SectionLabel("功能鍵")
             FKeyChips(viewModel)
         }
         if (showEdit) {
-            SectionLabel("EDIT")
+            SectionLabel("編輯")
             EditChips(viewModel)
         }
         if (showArrows) {
-            SectionLabel("NAVIGATION")
+            SectionLabel("導覽")
             ArrowCluster(viewModel)
         }
     }
@@ -228,7 +228,7 @@ private fun LiveTypingField(viewModel: KeyboardViewModel, context: Context) {
         ) {
             if (!hasFocus && prev == SENTINEL) {
                 Text(
-                    "Tap the keyboard button to start typing…",
+                    "點選鍵盤按鈕即可開始輸入…",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
                 )
@@ -305,19 +305,19 @@ private fun LiveTypingField(viewModel: KeyboardViewModel, context: Context) {
         ) {
             ActionPill(
                 icon = Icons.Outlined.Clear,
-                label = "CLEAR",
+                label = "清除",
                 modifier = Modifier.weight(1f),
                 onClick = { clearLocal() }
             )
             ActionPill(
                 icon = Icons.Outlined.ContentPaste,
-                label = "PASTE",
+                label = "貼上",
                 modifier = Modifier.weight(1f),
                 onClick = { pasteFromClipboard() }
             )
             ActionPill(
                 icon = if (hasFocus) Icons.Outlined.KeyboardHide else Icons.Outlined.Keyboard,
-                label = if (hasFocus) "HIDE" else "KEYBOARD",
+                label = if (hasFocus) "隱藏" else "鍵盤",
                 modifier = Modifier.weight(1.2f),
                 primary = !hasFocus,
                 onClick = { if (hasFocus) hideKb() else showKb() }
@@ -373,10 +373,10 @@ private fun ShortcutChips(viewModel: KeyboardViewModel, targetOs: String) {
     val primaryMod = if (isMac) MODIFIER_LEFT_GUI else MODIFIER_LEFT_CTRL
     val modLabel   = if (isMac) "⌘" else "Ctrl"
     val items = listOf(
-        "Esc"         to { viewModel.pressKey(HidKeyCode.ESCAPE) },
-        "Tab"         to { viewModel.pressKey(HidKeyCode.TAB) },
-        "Enter"       to { viewModel.pressKey(HidKeyCode.ENTER) },
-        "Caps Lock"   to { viewModel.pressKey(HidKeyCode.CAPS_LOCK) },
+        "退出"         to { viewModel.pressKey(HidKeyCode.ESCAPE) },
+        "定位鍵"         to { viewModel.pressKey(HidKeyCode.TAB) },
+        "輸入"       to { viewModel.pressKey(HidKeyCode.ENTER) },
+        "大寫鎖定"   to { viewModel.pressKey(HidKeyCode.CAPS_LOCK) },
         "$modLabel+C" to { viewModel.pressKey(HidKeyCode.C, primaryMod) },
         "$modLabel+V" to { viewModel.pressKey(HidKeyCode.V, primaryMod) },
         "$modLabel+X" to { viewModel.pressKey(HidKeyCode.X, primaryMod) },
@@ -384,7 +384,7 @@ private fun ShortcutChips(viewModel: KeyboardViewModel, targetOs: String) {
         "$modLabel+A" to { viewModel.pressKey(HidKeyCode.A, primaryMod) },
         "Alt+Tab"     to { viewModel.pressKey(HidKeyCode.TAB, MODIFIER_LEFT_ALT) },
         (if (isMac) "⌘" else "Win") to { viewModel.pressKey(HidKeyCode.NONE, MODIFIER_LEFT_GUI) },
-        "Shift"       to { viewModel.pressKey(HidKeyCode.NONE, MODIFIER_LEFT_SHIFT) }
+        "上檔鍵"       to { viewModel.pressKey(HidKeyCode.NONE, MODIFIER_LEFT_SHIFT) }
     )
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(items) { (label, action) -> Chip(label, onClick = action) }
@@ -406,8 +406,8 @@ private fun FKeyChips(viewModel: KeyboardViewModel) {
 @Composable
 private fun EditChips(viewModel: KeyboardViewModel) {
     val rows = listOf(
-        listOf("Backspace" to HidKeyCode.BACKSPACE, "Del" to HidKeyCode.DELETE, "Home" to HidKeyCode.HOME, "End" to HidKeyCode.END),
-        listOf("PgUp" to HidKeyCode.PAGE_UP, "PgDn" to HidKeyCode.PAGE_DOWN, "Insert" to HidKeyCode.INSERT)
+        listOf("退格" to HidKeyCode.BACKSPACE, "刪除" to HidKeyCode.DELETE, "首頁" to HidKeyCode.HOME, "結尾" to HidKeyCode.END),
+        listOf("上頁" to HidKeyCode.PAGE_UP, "下頁" to HidKeyCode.PAGE_DOWN, "插入" to HidKeyCode.INSERT)
     )
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         rows.forEach { row ->
