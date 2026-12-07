@@ -76,28 +76,28 @@ private val pages = listOf(
         iconColor = GlowPrimary,
         title = "歡迎使用 Linkpad",
         subtitle = "讓手機成為你的遙控器",
-        detail = "Turn your Android into a wireless keyboard, mouse, and media remote for any Bluetooth device — no extra software needed."
+        detail = "將 Android 手機變成無線鍵盤、滑鼠及媒體遙控器，適用於各種藍牙裝置，無須在目標裝置安裝額外軟體。"
     ),
     OnboardPage(
         icon = Icons.Outlined.Lock,
         iconColor = GlowCyan,
         title = "藍牙權限",
         subtitle = "僅需設定一次",
-        detail = "Linkpad needs Bluetooth access to connect to your devices. Tap \"Grant\" on the next dialog — permissions are used only for Bluetooth HID control."
+        detail = "Linkpad 需要藍牙存取權限才能連線至你的裝置。請在下一個對話框點選「允許」；此權限僅用於藍牙 HID 控制。"
     ),
     OnboardPage(
         icon = Icons.Outlined.Bluetooth,
         iconColor = GlowPink,
         title = "配對第一台裝置",
         subtitle = "Mac・電腦・iPad・電視",
-        detail = "Open the Connect tab, tap Scan, and select your device. It will appear as \"Linkpad\" in your Bluetooth settings. Accept the pairing — done!"
+        detail = "開啟「連線」頁面，點選「搜尋裝置」並選取你的裝置。接著在藍牙設定中找到「Linkpad」，確認配對即可完成！"
     ),
     OnboardPage(
         icon = Icons.Outlined.Check,
         iconColor = NeonGreen,
         title = "一切準備就緒",
         subtitle = "開始遙控",
-        detail = "Use the Touchpad, Keyboard, Air Mouse, Media, or TV Remote tabs. Swipe between them anytime. Enjoy!"
+        detail = "使用觸控板、鍵盤、空中滑鼠、媒體控制或電視遙控頁面，隨時滑動即可切換。祝你使用愉快！"
     )
 )
 
