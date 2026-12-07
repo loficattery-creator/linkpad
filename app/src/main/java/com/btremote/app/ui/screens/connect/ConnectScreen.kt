@@ -156,7 +156,7 @@ fun ConnectScreen(
                 shape = RoundedCornerShape(14.dp)
             ) {
                 Text(
-                    "DISCONNECT ${(state as ConnectionState.Connected).deviceName ?: ""}",
+                    "中斷連線 ${(state as ConnectionState.Connected).deviceName ?: ""}",
                     style = MaterialTheme.typography.labelLarge
                 )
             }
@@ -164,7 +164,7 @@ fun ConnectScreen(
 
         if (paired.isNotEmpty()) {
             Spacer(Modifier.height(20.dp))
-            SectionLabel("PAIRED HISTORY")
+            SectionLabel("已配對裝置")
             Spacer(Modifier.height(8.dp))
             paired.forEach { entry ->
                 PairedRow(entry,
@@ -175,7 +175,7 @@ fun ConnectScreen(
         }
 
         Spacer(Modifier.height(16.dp))
-        SectionLabel("DISCOVERED")
+        SectionLabel("搜尋到的裝置")
         Spacer(Modifier.height(8.dp))
 
         Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
@@ -186,14 +186,14 @@ fun ConnectScreen(
                             ScanningRings()
                             Spacer(Modifier.height(16.dp))
                             Text(
-                                "Scanning for devices…",
+                                "正在搜尋附近裝置…",
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 style = MaterialTheme.typography.bodyMedium
                             )
                         }
                     } else {
                         Text(
-                            "No devices found — tap Scan",
+                            "找不到裝置，請點選「開始搜尋」",
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             style = MaterialTheme.typography.bodyMedium
                         )
@@ -306,9 +306,9 @@ private fun ScanButton(scanning: Boolean, enabled: Boolean, onClick: () -> Unit,
             Spacer(Modifier.width(10.dp))
             Text(
                 when {
-                    !enabled -> "BLUETOOTH OFF"
-                    scanning -> "SCANNING…"
-                    else     -> "SCAN FOR DEVICES"
+                    !enabled -> "藍牙已關閉"
+                    scanning -> "正在搜尋…"
+                    else     -> "搜尋裝置"
                 },
                 style = MaterialTheme.typography.labelLarge,
                 color = Color.White
@@ -320,7 +320,7 @@ private fun ScanButton(scanning: Boolean, enabled: Boolean, onClick: () -> Unit,
                 modifier = Modifier.height(56.dp),
                 shape = RoundedCornerShape(16.dp)
             ) {
-                Text("STOP", style = MaterialTheme.typography.labelLarge)
+                Text("停止", style = MaterialTheme.typography.labelLarge)
             }
         }
     }
@@ -345,15 +345,15 @@ private fun EnableBluetoothCard(onEnable: () -> Unit) {
             )
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text("Bluetooth is off", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
-                Text("Tap to enable and connect", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("藍牙目前已關閉", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+                Text("點選以開啟藍牙並連線", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Button(
                 onClick = onEnable,
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
             ) {
-                Text("ENABLE", style = MaterialTheme.typography.labelLarge, color = Color.White)
+                Text("開啟藍牙", style = MaterialTheme.typography.labelLarge, color = Color.White)
             }
         }
     }
@@ -392,7 +392,7 @@ private fun DeviceRow(device: DiscoveredDevice, onClick: () -> Unit) {
                 Spacer(Modifier.width(10.dp))
             }
             TextButton(onClick = onClick) {
-                Text("CONNECT", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                Text("連線", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             }
         }
     }
@@ -417,10 +417,10 @@ private fun PairedRow(entry: PairedDeviceEntry, onClick: () -> Unit, onForget: (
                 Text(entry.address, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             IconButton(onClick = onForget) {
-                Icon(Icons.Outlined.Delete, "Forget", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(Icons.Outlined.Delete, "取消配對", tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             TextButton(onClick = onClick) {
-                Text("RECONNECT", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                Text("重新連線", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             }
         }
     }
@@ -485,12 +485,12 @@ private fun PermissionDeniedCard() {
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    "Bluetooth permission denied",
+                    "尚未授予藍牙權限",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    "Open Settings and grant Bluetooth permission to scan for devices.",
+                    "請前往系統設定授予藍牙權限，才能搜尋裝置。",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -504,7 +504,7 @@ private fun PermissionDeniedCard() {
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
             ) {
-                Text("SETTINGS", style = MaterialTheme.typography.labelLarge, color = Color.White)
+                Text("系統設定", style = MaterialTheme.typography.labelLarge, color = Color.White)
             }
         }
     }
